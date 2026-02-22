@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4 Anos <3</title>
+
+<style>
+:root{
+--verde1:#e8f5ee;
+--verde2:#cfe9dc;
+--verde3:#a8d5c2;
+--verde4:#7fbea7;
+--verde5:#5ea78e;
+--texto:#143d2f;
+}
+
+.colagem img{
+transition:0.4s;
+cursor:pointer;
+}
+
+.colagem img:hover{
+transform:scale(1.12) translateY(-5px);
+box-shadow:0 15px 35px rgba(0,0,0,0.3);
+z-index:10;
+}
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,var(--verde1),var(--verde3),var(--verde5));
+background-size:200% 200%;
+animation:gradiente 15s ease infinite;
+color:var(--texto);
+text-align:center;
+overflow-x:hidden;
+}
+
+@keyframes gradiente{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.barra-container{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:6px;
+background:rgba(255,255,255,0.4);
+z-index:999;
+}
+
+.barra{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#7fbea7,#5ea78e);
+transition:0.5s;
+}
+
+.tela{
+min-height:100vh;
+padding:80px 20px 40px;
+display:none;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.ativa{display:flex;}
+
+.texto{
+max-width:800px;
+line-height:1.7;
+margin-bottom:20px;
+}
+
+button{
+background:#5ea78e;
+color:white;
+border:none;
+padding:12px 25px;
+border-radius:25px;
+cursor:pointer;
+margin:8px;
+font-size:16px;
+transition:0.3s;
+}
+
+button:hover{
+background:#3f8f75;
+transform:scale(1.05);
+}
+
+.colagem{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.colagem img{
+width:180px;
+height:180px;
+object-fit:cover;
+border-radius:12px;
+}
+
+.numero{
+font-size:28px;
+font-weight:bold;
+color:#2f6f5c;
+animation:pulsar 1.5s infinite;
+}
+
+@keyframes pulsar{
+0%{transform:scale(1)}
+50%{transform:scale(1.08)}
+100%{transform:scale(1)}
+}
+
+.premio{
+display:none;
+margin-top:20px;
+font-size:20px;
+}
+
+.explosao{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+}
+
+.coracao{
+position:absolute;
+font-size:24px;
+animation:subir 2s ease-out forwards;
+}
+
+@keyframes subir{
+0%{transform:translateY(0) scale(0.5);opacity:1}
+100%{transform:translateY(-600px) scale(1.5);opacity:0}
+}
+</style>
+</head>
+<body>
+
+<div class="barra-container">
+<div class="barra" id="barra"></div>
+</div>
+
+<!-- SENHA -->
+<div class="tela ativa">
+<h1>🔐 Área Secreta</h1>
+<p>Digite a senha para acessar nossa história</p>
+<input type="password" id="senhaInput">
+<button onclick="verificarSenha()">Entrar</button>
+</div>
+
+<!-- CAPÍTULOS -->
+<div class="tela">
+<h1>Oi amo</h1>
+<div class="texto"><p>Eu quis tentar algo diferente, que fosse minimamente interessante, daí eu tive a ideia de aprender uma linguagem de programação em uma semana e fazer um site pra você 😊(Não vou me vangloriar pq o chat me ajudou muuuito)
+<p>Enfim, aumenta o som e bora! 
+</div>
+<button onclick="proxima()">Próxima ➜</button>
+</div>
+
+<div class="tela">
+<h1>Feliz 4 anos, minha linda!!!</h1>
+<div class="texto"><p>Não sei nem como descrever esses 4 anos que passamos juntas. Foram os melhores 4 anos da minha vida, eu nunca estive tão feliz. O nosso relacionamento me traz luz, me traz alegria, qualquer um consegue enxergar isso de longe (minha mãe que o diga kkk).
+<p>Me lembro do início, das nossas primeiras conversas (dos seus áudios kkkk), do nosso primeiro encontro, de como a gente tinha tanto assunto que mal sobrou tempo pra dar um beijinho (a vergonha ajudou um pouquinho). Lembro principalmente que desde o início sempre foi confortável com você, sempre foi fácil conversar, fazer piada e rir da sua cara. Sempre vou me lembrar do nosso date em que eu comecei a falar das constelações só pra tentar impressionar (eu sei que funcionou kkkk)
+</div>
+<div class="colagem">
+<img src="foto1.jpg">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+</div>
+<button onclick="anterior()">⬅ Anterior</button>
+<button onclick="proxima()">Próxima ➜</button>
+</div>
+
+<div class="tela">
+<h1></h1>
+<div class="texto"><p>Você me mostrou o que é amar de verdade. Você me ensinou que o amor pode ser leve, espontâneo, seguro e tranquilo. Que amor não machuca, não pesa, não sufoca.
+Com você eu posso ser completamente eu, sem fingimento, sem esforço. Eu me sinto genuinamente amada e espero que você se sinta assim também, porque eu te amo exatamente por quem você é. Se eu pudesse escolher mil vezes, em mil vidas diferentes, eu escolheria você em todas elas.
+<p>Você é a pessoa mais incrível que eu já conheci. Seu coração é lindo, mesmo que você nem sempre perceba isso. Você me inspira a ser melhor todos os dias.
+É você. Sempre foi você. E vai ser você por um milhão de vezes.
+</div>
+<div class="colagem">
+<img src="foto4.jpg">
+<img src="foto5.jpg">
+</div>
+<button onclick="anterior()">⬅ Anterior</button>
+<button onclick="proxima()">Próxima ➜</button>
+</div>
+
+<div class="tela">
+<h1></h1>
+<div class="texto">A gente cresceu juntas. Amadurecemos. Somos diferentes do que éramos no começo — mas, ainda assim, continuamos nos encaixando. Nos adaptando. Nos escolhendo. O tempo passa, a gente muda, e mesmo assim conseguimos nos encontrar de novo e de novo. Isso é o que mais me dá certeza do que a gente tem.
+
+<p>Nossa parceria é algo que eu admiro profundamente. Além de namoradas e noivas, somos amigas, companheiras, apoio uma da outra. Quero que você saiba que eu estou sempre aqui. Nas alegrias e nos dias difíceis. Você nunca vai estar sozinha. Eu estarei com você pro que der e vier.</div>
+<div class="colagem">
+<img src="foto6.jpg">
+<img src="foto7.jpg">
+</div>
+<button onclick="anterior()">⬅ Anterior</button>
+<button onclick="proxima()">Próxima ➜</button>
+</div>
+
+<div class="tela">
+<h1></h1>
+<div class="texto">Espero que esses 4 anos sejam só o início de muitos outros!!! Quero passar todos os próximos anos da minha vida ao seu lado. 
+<p>Temos muitos planos pela frente, viajar (muuuuito), casar, ter nosso cantinho, nossa vida, nosso carrinho... 
+<p>Espero que possamos conquistar cada um de nossos objetivos juntas, nos apoiando e comemorando a cada vitória
+</div>
+<button onclick="anterior()">⬅ Anterior</button>
+<button onclick="proxima()">Próxima ➜</button>
+</div>
+
+<div class="tela">
+<h1></h1>
+<div class="texto">Não existe momento perfeito se você não estiver nele.
+Você brilha. Você me inspira.
+Seus olhos, seu sorriso, seu cabelo… são o quadro mais bonito que eu já vi.
+
+<p>Eu amo estar ao seu lado. Me sinto acolhida, confortável, em paz. Me sinto em casa — porque é isso que você é pra mim: casa. O lugar onde eu posso repousar, descansar e viver tranquila.
+<p> Te amo infinitamente, você é o meu raio de sol 
+</div>
+<div class="colagem">
+<img src="foto8.jpg">
+<img src="foto9.jpg">
+</div>
+<button onclick="anterior()">⬅ Anterior</button>
+<button onclick="proxima()">Próxima ➜</button>
+</div>
+
+
+
+
+<div class="tela">
+<h1>Você me aguenta há</h1>
+<span class="numero" id="dias"></span> dias<br>
+<span class="numero" id="horas"></span> horas<br>
+<span class="numero" id="minutos"></span> minutos
+<button onclick="anterior()">⬅ Anterior</button>
+<button onclick="proxima()">Próxima ➜</button>
+</div>
+
+<div class="tela">
+<h1>💚 Joguinho 💚</h1>
+<button onclick="anterior()">⬅ Anterior</button>
+<button onclick="proxima()">Começar 🎮</button>
+</div>
+
+<!-- PERGUNTAS -->
+<div class="tela">
+<h1>Pergunta 1</h1>
+<p>Qual nosso date favorito?</p>
+<button onclick="responder(false)">Academia 🏋️‍♀️</button>
+<button onclick="responder(false)">Balada 🪩</button>
+<button onclick="responder(true)">Comida 🍔</button>
+</div>
+
+<div class="tela">
+<h1>Pergunta 2</h1>
+<p>Quem se atrasa mais?</p>
+<button onclick="responder(true)">Você 💚</button>
+<button onclick="responder(false)">Eu </button>
+</div>
+
+<div class="tela">
+<h1>Pergunta 3</h1>
+<p>Quem é o amor da minha vida?</p>
+<button onclick="responder(false)">Lauren Jauregui</button>
+<button onclick="responder(true)">Meu docinho de coco 💚</button>
+<button onclick="responder(true)">Camila Cabello</button>
+</div>
+
+<div class="tela">
+<h1>Pergunta 4</h1>
+<p>Quem ama mais?</p>
+<button onclick="responder(true)">Eu</button>
+<button onclick="responder(false)">Você 💚 </button>
+</div>
+
+<!-- RESULTADO -->
+<div class="tela">
+<h1>Resultado 💚</h1>
+<p id="resultadoTexto"></p>
+<div class="premio" id="premio">
+<h2>🎁 VOCÊ GANHOU O PRÊMIO!</h2>
+<p>Vale um dia especial com seu amorzinho 💚</p>
+</div>
+<div class="explosao" id="explosao"></div>
+</div>
+
+<audio id="musica" loop>
+<source src="musica.mp3" type="audio/mpeg">
+</audio>
+<audio id="somExplosao">
+<source src="explosao.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let telas=document.querySelectorAll(".tela");
+let atual=0;
+let pontos=0;
+
+function verificarSenha(){
+if(document.getElementById("senhaInput").value==="22022022"){
+
+// libera música após interação do usuário
+let musica = document.getElementById("musica");
+musica.play().catch(e => console.log("Autoplay bloqueado:", e));
+
+proxima();
+
+}else alert("Senha incorreta 💔");
+}
+
+function proxima(){
+if(atual < telas.length-1){
+telas[atual].classList.remove("ativa");
+atual++;
+telas[atual].classList.add("ativa");
+atualizarBarra();
+}
+}
+
+function anterior(){
+if(atual > 0){
+telas[atual].classList.remove("ativa");
+atual--;
+telas[atual].classList.add("ativa");
+atualizarBarra();
+}
+}
+
+function atualizarBarra(){
+let progresso=(atual/(telas.length-1))*100;
+document.getElementById("barra").style.width=progresso+"%";
+}
+
+function responder(correta){
+if(correta) pontos++;
+proxima();
+if(atual===telas.length-1) mostrarResultado();
+}
+
+function mostrarResultado(){
+document.getElementById("resultadoTexto").innerText=
+"Você acertou "+pontos+" de 4 perguntas! 💚";
+
+if(pontos>=3){
+
+let som = document.getElementById("somExplosao");
+som.currentTime = 0;
+som.play().catch(e => console.log("Erro ao tocar som:", e));
+document.getElementById("premio").style.display="block";
+
+for(let i=0;i<40;i++){
+let c=document.createElement("div");
+c.classList.add("coracao");
+c.innerHTML="💚";
+c.style.left=Math.random()*100+"vw";
+c.style.top=Math.random()*100+"vh";
+c.style.fontSize=(Math.random()*30+20)+"px";
+document.getElementById("explosao").appendChild(c);
+setTimeout(()=>c.remove(),2000);
+}
+}
+}
+
+function atualizarContador(){
+let inicio=new Date("2022-02-22T22:22:00");
+let agora=new Date();
+let diff=agora-inicio;
+
+let dias=Math.floor(diff/(1000*60*60*24));
+let horas=Math.floor((diff/(1000*60*60))%24);
+let minutos=Math.floor((diff/(1000*60))%60);
+
+document.getElementById("dias").innerText=dias;
+document.getElementById("horas").innerText=horas;
+document.getElementById("minutos").innerText=minutos;
+}
+setInterval(atualizarContador,60000);
+atualizarContador();
+</script>
+
+</body>
+</html>
